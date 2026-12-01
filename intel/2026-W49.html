@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Radar — 2026-W49</title>
+<style>
+  :root { --ivory:#0F1115; --paper:#171A21; --slate:#E8E6DF;
+           --clay:#E3A04A; --g300:#2F3441; --g500:#7A8094; --g700:#B9BFCC; }
+  body { background:var(--ivory); color:var(--slate);
+         font-family: system-ui, -apple-system, sans-serif;
+         max-width: 900px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+  h1 { font-family: ui-serif, Georgia, serif; font-weight: 500;
+        font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .frame { background: var(--paper); border: 1px solid var(--g300);
+            border-left: 3px solid var(--clay); padding: 20px 24px;
+            border-radius: 4px; margin: 24px 0; color: var(--g700); }
+  .item { border-top: 1px solid var(--g300); padding: 24px 0; }
+  .item:last-child { border-bottom: 1px solid var(--g300); }
+  .item h3 { font-size: 18px; margin: 0 0 6px; }
+  .item h3 a { color: var(--slate); text-decoration: none; border-bottom: 1px solid var(--clay); }
+  .item p { color: var(--g700); margin: 8px 0; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--g500); }
+  .pill { display: inline-block; font-family: ui-monospace, Menlo, monospace;
+           font-size: 11px; padding: 2px 8px; border: 1px solid var(--g300);
+           border-radius: 10px; color: var(--g500); margin-right: 4px; }
+  .hook { color: var(--slate); }
+  footer { margin-top: 64px; color: var(--g500); font-family: ui-monospace, monospace; font-size: 12px; }
+</style></head><body>
+  <p style="font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+            color: var(--clay); letter-spacing: 0.1em; text-transform: uppercase;">
+    Intel Radar · 2026-W49
+  </p>
+  <h1>Weekly <em>synthesis</em></h1>
+  <div class="frame">Radar — weekly synth, 9 picks, pattern focus: verify_by_running<br/>
+<br/>
+This week's theme: agents say "done" when the real result says otherwise.<br/>
+<br/>
+Bottom line: SHIP #1 (Superclawman) and #2 (Claude Code), everything else holds.<br/>
+<br/>
+<b>Pattern of the week: verify_by_running.</b> Work counts as done only when you check the real result. Two picks show why: ZoomInfo's judge trusted the agent's story over tool results, and one tweet cites a paper where 37% of coding-agent reports held a false claim.<br/>
+<br/>
+🎯 <b>SHIP calls:</b><br/>
+<br/>
+🟢 <b>Claude Code</b> (this Mac):<br/>
+  • SHIP #2 — <a href="https://www.youtube.com/watch?v=0q0UbO4oqgQ">Hackers Are Coming for Your AI Coding Agent</a>. Grep our own settings, allow lists and old transcripts for saved keys. Print counts and file names only. No install. (effort S, read-only) · 🎯 metric: infra:no saved credentials in settings or history<br/>
+<br/>
+🟢 <b>Superclawman</b>:<br/>
+  • SHIP #1, after check — <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">Your LLM Judge Is Hallucinating Too</a>. Replay past send logs offline and compare each "sent" claim with the real receipt. Shadow only, no gateway edit. (effort M, additive) · 🎯 metric: judgment<br/>
+<br/>
+Sandman, SadButTrue, Jr Max: nothing to ship.<br/>
+<br/>
+⚠️ <b>Held back (provenance):</b><br/>
+  • agent-config-audit skill (coleam00/skills) from #2 — no provenance check came with it, so no install.<br/>
+<br/>
+Held back: 5 DEFER, 2 SKIP — reasoning in the archive.<br/>
+<br/>
+=== ARCHIVE ===<br/>
+<br/>
+📦 <b>The haul (9):</b><br/>
+1. <b>Your LLM Judge Is Hallucinating Too</b> — judge checks tool evidence — <a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">read</a><br/>
+2. <b>Hackers Are Coming for Your AI Coding Agent</b> — agent security checklist — <a href="https://www.youtube.com/watch?v=0q0UbO4oqgQ">read</a><br/>
+3. <b>Claude Code v2.1.332</b> — skill-shell hook, freeze fixes — <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.332">read</a><br/>
+4. <b>Peking/Microsoft: 37% false claims</b> — coding agents overstate success — <a href="https://x.com/rohanpaul_ai/status/2125338017762267608">read</a><br/>
+5. <b>Anthropic: Messages API to Rust</b> — old service as test oracle — <a href="https://x.com/AnthropicAI/status/2125627317263466739">read</a><br/>
+6. <b>1,000 Claude Agents, Fermat</b> — git+DB coordination, memory dreaming — <a href="https://www.youtube.com/watch?v=wrfbI5eyLAI">read</a><br/>
+7. <b>Johns Hopkins/Together: reasoning effort</b> — start low, escalate on failure — <a href="https://x.com/rohanpaul_ai/status/2125762008876519662">read</a><br/>
+8. <b>Hack Yourself First</b> — Cloudflare security-audit skill — <a href="https://www.youtube.com/watch?v=f1gAilgILeI">read</a><br/>
+9. <b>MCP servers v2.6.0</b> — eight security fixes — <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0">read</a><br/>
+<br/>
+🟡 <b>Claude Code</b> (this Mac):<br/>
+  • DEFER #3 — The upgrade is already done: we run 2.1.332. The new PreSkillShellCommand hook guards against untrusted skills. All our skills are Paulo's own, so nothing is urgent. Check the MacBook Pro is on 2.1.332 too.<br/>
+  • DEFER #8 — Cloudflare's skill is reputable (80,327★, last push 76 days ago). The item shows no internals, and hunter and verifier agents run metered. Read its SKILL.md in a scratch folder first. Get Paulo's yes on the cost before any run.<br/>
+  • SKIP #7 — Kratos effort was decided on 29/11 (stays xhigh). Don't reopen it on a tweet.<br/>
+  • SKIP #9 — Same why as the declined W47 #3: no config here names the git, fetch or memory MCP servers. Re-pitch only if one gets installed.<br/>
+  • SKIP #1, #4, #5, #6 — Covered by the Superclawman calls, or a wrong surface.<br/>
+<br/>
+🟡 <b>Superclawman</b>:<br/>
+  • SHIP #1 detail — This is not the declined pre-send fact-checker. That one checked draft facts before sending. This one checks tool results after the action, offline. Read critic.py first, since it may already cover part of it. POSSIBLY relevant, verify.<br/>
+  • DEFER #4 — Supports #1 as a base rate, but only the tweet was seen. Read the paper before using the number.<br/>
+  • DEFER #5 — Replay testing of the WhatsApp patch re-apply is structural and touches the live gateway. The client-openclaw-upgrade job already snapshots, canaries and rolls back. Only the tweet was seen, so read the blog post first.<br/>
+  • DEFER #6 — A poisoned-memory check in the nightly Dream is a real gap. The Dream must never auto-spawn `claude -p`, so the check needs a non-LLM design. The talk has no method details.<br/>
+  • SKIP #7 — The action hook targets the Phase 8 fleet-router. That was retired 2026-09-04, so there is nothing to build on.<br/>
+  • SKIP #9 — Same as Claude Code: declined W47 #3.<br/>
+<br/>
+🟡 <b>Sandman</b>:<br/>
+  • SKIP #1, #4 — Sandman bypasses the gateway, and pre-send checks were declined on that ground. Revisit if the Superclawman shadow result is good.<br/>
+  • SKIP #5, #7, #9 — Same as Superclawman.<br/>
+  • SKIP #6 — Nothing Sandman-specific.<br/>
+<br/>
+🟡 <b>SadButTrue</b>:<br/>
+  • DEFER #1 — It has no repair allow-list, so a post-condition self-check fits. Wait for the Superclawman shadow result, then port it.<br/>
+  • SKIP #2, #3, #4, #5, #6, #7, #8, #9 — Nothing Hermes-specific, or a wrong surface.<br/>
+<br/>
+🟡 <b>Jr Max</b>:<br/>
+  • SKIP all — It ships only if Superclawman ships, and it sends alerts only. #1 is a send-path check, so it does not fit.<br/>
+<br/>
+⚠️ <b>Held back (provenance):</b><br/>
+  • agent-config-audit skill and its secrets-guard hook (coleam00/skills), from #2 — no provenance line came with the item. We already deny reads of key files on the whole Mac mini (29/11). The own-grep audit in SHIP #2 covers the gap without installing anything.</div>
+  <h2 style="font-family: ui-serif, Georgia, serif; font-weight: 500;
+             margin-top: 48px;">Items</h2>
+  
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=DQwcuXgAIA0" target="_blank">Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo</a></h3>
+            <p class="meta">youtube · AI Engineer · AI Engineer</p>
+            <p>ZoomInfo found its LLM judge approved agent work only 65% of the time because it trusted the agent's own narrative over tool results (e.g. an email reported as scheduled but never sent). Their fix replaces one holistic 'is this good?' call with seven small yes/no questions on tool-result evidence, answered in one call with thresholds and an LLM fallback, plus post-condition checks. In shadow mode over 37,000 decisions it caught 2x more failed tools, 10x faster and 40x cheaper.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 4/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Prototype a deterministic post-condition check on WhatsApp/email send and calendar-create tool results (compare claimed action vs. returned receipt/ID) in the outbound send wrappers, with a Haiku yes/no fallback only for ambiguous cases, run in shadow mode first.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=0q0UbO4oqgQ" target="_blank">Hackers Are Coming for Your AI Coding Agent (Lock It Down Now)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin video on securing AI coding agents: malicious settings files that fetch backdoors, package-borne key theft, secrets left in conversation history and allow lists, LLMjacking, per-key API limits, plus a free agent-config-audit skill with a secrets-guard hook.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 4/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read coleam00/skills agent-config-audit in a scratch directory (untrusted), then diff its secrets-guard hook against our ~/.claude/settings.json hooks and run the audit read-only against ~/.claude/settings*.json and per-project allow lists for saved credentials.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.332" target="_blank">v2.1.332</a></h3>
+            <p class="meta">anthropic_rss · Claude Code Releases (GH) · claude-code-publisher[bot]</p>
+            <p>Claude Code v2.1.332 adds a PreSkillShellCommand hook that can refuse a skill's or command's inline shell commands as it loads, plus beta skills from MCP servers. It also fixes many freezes: runaway hook output, MCP stdout floods, reads of a named pipe with no writer (such as a locked-secrets-manager .env), and compaction failures.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 4/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Upgrade Claude Code from 2.1.331 to 2.1.332 on the Mac mini and MacBook Pro first (older versions show a dialog when settings name the new hook), then add a PreSkillShellCommand hook in ~/.claude/settings.json that refuses inline shell from non-allowlisted skills, and test it with a deny case.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2125338017762267608" target="_blank">New Peking University and Microsoft paper finds that 37% of coding agent work reports contain a false or unsupported cla</a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>Tweet citing a Peking University/Microsoft paper: 37% of coding agent final work reports contain a false or unsupported claim, most often overstated success. Developers who skip watching steps and just read the final summary get misled. The item is thin (truncated body, no method or fix shown).</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the paper itself, then prototype a deterministic claim-vs-evidence check in the cards/escalation path that flags 'done/fixed/passing' claims lacking a matching tool result in the OTEL trace.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/AnthropicAI/status/2125627317263466739" target="_blank">We recently migrated our Messages API from Python to Rust.
+
+On our engineering blog, we share how we used the existing s</a></h3>
+            <p class="meta">x · @AnthropicAI · AnthropicAI</p>
+            <p>Anthropic engineering post: the Messages API was migrated from Python to Rust, using the old service as an oracle and teams of Claude agents to find and fix behavioral differences between the two. Only the tweet is available; the technique details are in the linked blog post.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, sandman</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the linked Anthropic engineering post, then prototype a replay harness in the WA patch-reapply script that sends the same recorded inbound fixtures through the old and new gateway and diffs the outputs.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=wrfbI5eyLAI" target="_blank">1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic</a></h3>
+            <p class="meta">youtube · AI Engineer · AI Engineer</p>
+            <p>Anthropic talk: 1,000 Claude agents formalized Fermat's Last Theorem in Lean over ~30h using only Git plus a database, with the lead agent building its own coordination tables and agents reassigning themselves. Second half covers memory: stronger models write better notes, and 'dreaming' over transcripts fixes poisoned memories and builds wikis.</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add a poisoned-memory check to the nightly Dream sequence: re-read recent transcripts against existing memory/brain pages and flag entries the transcripts contradict, starting in ~/Claude/second-brain's dream script.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2125762008876519662" target="_blank">New Johns Hopkins and Together AI paper finds that higher reasoning effort often fails tasks that lower effort solved, e</a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>Tweet citing a Johns Hopkins/Together AI paper: higher reasoning effort often fails tasks that lower effort solved. Starting agents at low effort and escalating only after a verified failure matched or beat fixed top effort across all models tested.</p>
+            <p class="score">
+              <span class="pill">pattern: trust_gradient_for_autonomy</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Prototype in the WA Phase 8 fleet-router: run the Haiku/low-effort pass first and escalate to Sonnet/Opus only when a code-level check (schema validation, test, guard) fails; read the paper before adopting, since only the tweet was seen.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=f1gAilgILeI" target="_blank">The Best Defense Against This Wave of AI Attacks: Hack Yourself First (Try This Now)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin video on 'hacking yourself first' using Cloudflare's free open-source security-audit skill, which runs hunter and verifier agents against a codebase, then proves and fixes the findings. The body is a description and chapter list only, so the skill's internals are not visible here.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Clone cloudflare/security-audit-skill into a scratch dir (not ~/.claude/skills yet), read its SKILL.md first, then dry-run it read-only on ~/.openclaw/workspace/scripts and the WA gateway patch layer.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.6.0" target="_blank">v2.6.0</a></h3>
+            <p class="meta">github · modelcontextprotocol/servers · cliffhall</p>
+            <p>MCP servers v2.6.0 security release fixing eight vulnerabilities in mcp-server-git (LFS config executing programs, --repository root redirect via .git file/commondir, git_remote credential leak), server-memory, mcp-server-fetch, and server-filesystem on Windows. Release body is truncated, so the memory and fetch fixes are not described.</p>
+            <p class="score">
+              <span class="pill">pattern: survival_under_upstream_churn</span>
+              <span class="pill">target: sc, sandman, ktulu</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Run `grep -rn 'mcp-server-git\|mcp-server-fetch\|server-memory' ~/.openclaw ~/.claude.json` to find which are installed or pinned, then bump to 2026.11.27 / 2.2.2 and add the version floors to mcp-health-probe.py.</p>
+          </article>
+  <footer>~/Claude/projects/superclawman-propostas/intel/2026-W49.html · composed 2026-11-30 08:31 BRT</footer>
+</body></html>
