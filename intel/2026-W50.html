@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Radar — 2026-W50</title>
+<style>
+  :root { --ivory:#0F1115; --paper:#171A21; --slate:#E8E6DF;
+           --clay:#E3A04A; --g300:#2F3441; --g500:#7A8094; --g700:#B9BFCC; }
+  body { background:var(--ivory); color:var(--slate);
+         font-family: system-ui, -apple-system, sans-serif;
+         max-width: 900px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+  h1 { font-family: ui-serif, Georgia, serif; font-weight: 500;
+        font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .frame { background: var(--paper); border: 1px solid var(--g300);
+            border-left: 3px solid var(--clay); padding: 20px 24px;
+            border-radius: 4px; margin: 24px 0; color: var(--g700); }
+  .item { border-top: 1px solid var(--g300); padding: 24px 0; }
+  .item:last-child { border-bottom: 1px solid var(--g300); }
+  .item h3 { font-size: 18px; margin: 0 0 6px; }
+  .item h3 a { color: var(--slate); text-decoration: none; border-bottom: 1px solid var(--clay); }
+  .item p { color: var(--g700); margin: 8px 0; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--g500); }
+  .pill { display: inline-block; font-family: ui-monospace, Menlo, monospace;
+           font-size: 11px; padding: 2px 8px; border: 1px solid var(--g300);
+           border-radius: 10px; color: var(--g500); margin-right: 4px; }
+  .hook { color: var(--slate); }
+  footer { margin-top: 64px; color: var(--g500); font-family: ui-monospace, monospace; font-size: 12px; }
+</style></head><body>
+  <p style="font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+            color: var(--clay); letter-spacing: 0.1em; text-transform: uppercase;">
+    Intel Radar · 2026-W50
+  </p>
+  <h1>Weekly <em>synthesis</em></h1>
+  <div class="frame">Radar — weekly synth, 6 picks, pattern focus: deterministic_guards_over_prompt_guards<br/>
+<br/>
+One theme this week: stale or leaked context makes agents act wrongly, and the fix is a rule or a code check.<br/>
+<br/>
+Bottom line: SHIP #6 as a one-line rule and #1 after reading the paper, everything else holds.<br/>
+<br/>
+Pattern of the week: put the guard in code, not in a prompt. #1 fits that pattern. #6 is only a prompt rule, so it is the cheap and weaker version.<br/>
+<br/>
+🟢 <b>Claude Code</b> (this Mac):<br/>
+  • SHIP #6 — <a href="https://x.com/rohanpaul_ai/status/2129707620881830178">stale instruction files paper</a> — add one line to ~/.claude/CLAUDE.md: "when this file and the live system disagree, trust the live system and flag the stale line". Our files hold many dated paths and IDs. The tweet is cut off, so read the paper's wording first. (effort S, additive, safe) · 🎯 metric: judgment<br/>
+<br/>
+🟢 <b>Superclawman</b>:<br/>
+  • SHIP #6 — same one-line rule in workspace AGENTS.md. It is a bootstrap file, so add one line only and run <code>openclaw doctor</code> after. (effort S, load-bearing file) · 🎯 metric: judgment<br/>
+  • SHIP-after-check #1 — <a href="https://x.com/rohanpaul_ai/status/2128186713512267863">Princeton/Anthropic memory paper</a> — a saved "skip confirmations" preference can leak into a send, delete or payment. Read the paper, then add a code check in the recall path (inject-memory.sh) that flags recalled approval preferences before outward actions. It touches a live recall path, so verify first. (effort M, single-agent blast radius) · 🎯 metric: infra:recalled memory cannot waive a confirmation<br/>
+<br/>
+🟢 <b>Sandman</b>:<br/>
+  Same as SC — SHIP #6.<br/>
+<br/>
+Held back: 3 DEFER, 1 SKIP — reasoning in the archive.<br/>
+<br/>
+=== ARCHIVE ===<br/>
+<br/>
+📦 <b>The haul</b><br/>
+<br/>
+1. Princeton/Anthropic paper — harmless chat memories leak into risky tasks — <a href="https://x.com/rohanpaul_ai/status/2128186713512267863">read</a><br/>
+2. Claude Code v2.1.333 — release notes, REVIEW.md, per-agent stop — <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333">read</a><br/>
+3. Cole Medin on Anthropic's Rust migration — shadow traffic, diff old vs new — <a href="https://www.youtube.com/watch?v=I2uKGtp57r8">watch</a><br/>
+4. ETH Zurich paper — agents undo teammates' decisions — <a href="https://x.com/rohanpaul_ai/status/2129777118888562943">read</a><br/>
+5. MCP reference servers v2.7.0 — 32 security fixes — <a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0">read</a><br/>
+6. Georgia Tech paper — agents obey stale instruction files — <a href="https://x.com/rohanpaul_ai/status/2129707620881830178">read</a><br/>
+<br/>
+<b>Claude Code</b><br/>
+<br/>
+  • DEFER #1 — the auto-memory load has no hook point where a guard could sit. Revisit after the paper read.<br/>
+  • DEFER #2 — we already run 2.1.337, so these features are installed. REVIEW.md in /code-review is a small idea, but no clear metric to move yet.<br/>
+  • DEFER #3 — the shadow-replay idea is sound. Our upgrade flow already has snapshot, canary and auto-rollback.<br/>
+  • SKIP #4 — the tweet is cut off, and the setup (coding agents in a shared repo) is not ours.<br/>
+  • SKIP #5 — settled on 16/11: no config on the mini names the MCP filesystem, git or fetch servers. FYI only. Re-pitch only if one gets installed.<br/>
+<br/>
+<b>Superclawman</b><br/>
+<br/>
+  • DEFER #3 — shadow-diffing WA send and receive after an openclaw upgrade would touch the live gateway. Needs a design that never replays to real contacts.<br/>
+  • DEFER #4 — the fleet journal already routes status-line edits through a script. A last-writer check on other shared files is a possible follow-up.<br/>
+  • SKIP #2 — this is a Claude Code feature, not an SC one.<br/>
+  • SKIP #5 — same as above, settled 16/11.<br/>
+<br/>
+<b>Sandman</b><br/>
+<br/>
+  • DEFER #1 — POSSIBLY relevant, since it keeps persistent memory. Verify its recall path before judging.<br/>
+  • SKIP #3, #4, #5 — no concrete fit named in the items.<br/>
+<br/>
+<b>SadButTrue</b><br/>
+<br/>
+  • DEFER #1 — POSSIBLY relevant to Hermes memory recall. Verify how Hermes injects memory first. It has no repair allow-list, so hardening ideas stay on the radar.<br/>
+  • SKIP #2 to #6 — no concrete fit.<br/>
+<br/>
+<b>Jr Max</b><br/>
+<br/>
+  • SKIP all — alert-only sentinel. Jr Max ships #6 only if SC ships it, and it needs no separate work. Revisit once SC lands it.</div>
+  <h2 style="font-family: ui-serif, Georgia, serif; font-weight: 500;
+             margin-top: 48px;">Items</h2>
+  
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2128186713512267863" target="_blank">New Princeton and Anthropic paper finds that agent memories from harmless chats, like a request to skip confirmations, c</a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>A tweet citing a Princeton/Anthropic paper: agent memories from benign chats (e.g. 'skip confirmations') leak into later high-stakes tasks and cause unsafe actions. The tweet body is truncated, so mitigations and the paper's method are not visible.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, sandman, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 4/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the paper, then add a deterministic check in the recall/inject path (inject-memory.sh or router-enhanced.py) that drops or flags recalled preferences about confirmations or approvals before send, delete, or payment actions.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank">v2.1.333</a></h3>
+            <p class="meta">anthropic_rss · Claude Code Releases (GH) · claude-code-publisher[bot]</p>
+            <p>Claude Code v2.1.333 release notes: REVIEW.md support in /code-review, ability to stop a single running agent inside a workflow, a spend_limit_reached error code on gateway 429s, and a large batch of new mod/plugin APIs ($.prompt.submit, $.session.*, $.http.stream, $.ui.render, plugin_event OTEL records).</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 4/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add a REVIEW.md at the default-branch root of the openclaw workspace repo with the fleet's review rubric (guards, verify-by-running), then try /code-review on a small diff to confirm it is picked up.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=I2uKGtp57r8" target="_blank">How Anthropic Actually Uses Claude Code on Their Hardest Problems (Copy This)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin summarizes Anthropic's post on migrating their API from Python to Rust using an 'AI software factory': generator-verifier gap, shadowing every production request to diff old vs new, grouping mismatches into bugs, three loops (inner/outer/memory), human-on-the-loop attention queue, and reactive vs proactive system evolution. Partly a bootcamp/sponsor promo, but the underlying technique (shadow-traffic differential verification plus mismatch clustering) is concrete.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read anthropic.com/research/migrating-api-to-rust, then prototype a shadow-replay check in the survival_under_upstream_churn patch-reapply flow that diffs WA send/receive outputs between pre- and post-upgrade openclaw on logged inbound samples and groups differences by signature.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2129777118888562943" target="_blank">New ETH Zurich paper finds that coding agents undo teammates' decisions, and giving them the history behind an output cu</a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>Tweet about an ETH Zurich paper: coding agents often reverse teammates' decisions (96% undo rate); giving the agent the history behind an output, plus a rule to ask before reversing someone else's unconfirmed change, cut undos to 15%. The body is truncated, so the experimental setup is only partly visible.</p>
+            <p class="score">
+              <span class="pill">pattern: idempotency_and_reversibility</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add a deterministic pre-write check to the shared-file edit path (e.g. the fleet journal and board writers) that looks up the last writer and its confirmed/unconfirmed status, and requires ask-before-reverse when an unconfirmed change by another agent would be undone.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0" target="_blank">v2.7.0</a></h3>
+            <p class="meta">github · modelcontextprotocol/servers · cliffhall</p>
+            <p>modelcontextprotocol/servers v2.7.0 ships new versions of the reference servers (everything, filesystem, memory, sequential-thinking, fetch, git, time) and fixes 32 security advisories (5 critical, 11 high). The visible critical ones are all in mcp-server-git, where a repo-defined gpg.program, submodule filters or core.worktree can make git operations run attacker-controlled commands. The body is truncated, so the other advisories are not visible.</p>
+            <p class="score">
+              <span class="pill">pattern: survival_under_upstream_churn</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Grep the openclaw/mcporter and Claude Code MCP configs for server-git, server-filesystem, server-fetch and server-memory, then pin the fixed versions (git/fetch/time 2026.12.5, filesystem 2.4.2, memory 2.2.3) and add a version check to mcp-health-probe.py.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2129707620881830178" target="_blank">New Georgia Tech and CU Boulder paper finds that coding agents obey outdated instruction files over the real code. 
+
+And</a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>A Georgia Tech / CU Boulder paper reports that coding agents follow stale instruction files (CLAUDE.md, AGENTS.md) over the actual code when the two disagree. One added sentence, 'when docs and code disagree, follow the code', reportedly fixes it. The item body is truncated, so the paper's setup and numbers are not visible.</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add one line to the workspace AGENTS.md and ~/.claude/CLAUDE.md: 'when this file and the live code or system disagree, trust the live system and flag the stale line'; then pull the paper to check its test setup before copying the wording.</p>
+          </article>
+  <footer>~/Claude/projects/superclawman-propostas/intel/2026-W50.html · composed 2026-12-07 08:30 BRT</footer>
+</body></html>
