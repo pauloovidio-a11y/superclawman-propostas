@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Radar — 2026-W51</title>
+<style>
+  :root { --ivory:#0F1115; --paper:#171A21; --slate:#E8E6DF;
+           --clay:#E3A04A; --g300:#2F3441; --g500:#7A8094; --g700:#B9BFCC; }
+  body { background:var(--ivory); color:var(--slate);
+         font-family: system-ui, -apple-system, sans-serif;
+         max-width: 900px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+  h1 { font-family: ui-serif, Georgia, serif; font-weight: 500;
+        font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .frame { background: var(--paper); border: 1px solid var(--g300);
+            border-left: 3px solid var(--clay); padding: 20px 24px;
+            border-radius: 4px; margin: 24px 0; color: var(--g700); }
+  .item { border-top: 1px solid var(--g300); padding: 24px 0; }
+  .item:last-child { border-bottom: 1px solid var(--g300); }
+  .item h3 { font-size: 18px; margin: 0 0 6px; }
+  .item h3 a { color: var(--slate); text-decoration: none; border-bottom: 1px solid var(--clay); }
+  .item p { color: var(--g700); margin: 8px 0; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--g500); }
+  .pill { display: inline-block; font-family: ui-monospace, Menlo, monospace;
+           font-size: 11px; padding: 2px 8px; border: 1px solid var(--g300);
+           border-radius: 10px; color: var(--g500); margin-right: 4px; }
+  .hook { color: var(--slate); }
+  footer { margin-top: 64px; color: var(--g500); font-family: ui-monospace, monospace; font-size: 12px; }
+</style></head><body>
+  <p style="font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+            color: var(--clay); letter-spacing: 0.1em; text-transform: uppercase;">
+    Intel Radar · 2026-W51
+  </p>
+  <h1>Weekly <em>synthesis</em></h1>
+  <div class="frame">Radar — weekly synth, 4 picks, pattern focus: deterministic_guards_over_prompt_guards<br/>
+<br/>
+One theme this week: tripwires and ablation for agent setups.<br/>
+<br/>
+Bottom line: SHIP #1 (honeytoken tripwire), everything else holds.<br/>
+<br/>
+<b>Pattern of the week:</b> a code-level trap beats a rule in a prompt. Fake credentials fire the alarm even when a prompt injection gets past every other guard.<br/>
+<br/>
+🎯 <b>SHIP calls:</b><br/>
+<br/>
+🟢 <b>Claude Code</b> (this Mac):<br/>
+  • SHIP #1 <b>Honeytokens against rogue agents</b> · <a href="https://www.youtube.com/watch?v=pswPMk4qqr4">watch</a> · Plant fake keys and add a PreToolUse hook that blocks any touch of them and alerts Paulo. Build the hook ourselves, don't install the video's repo. (effort S, additive, safe) · 🎯 metric: infra:credential-read tripwire<br/>
+<br/>
+Held back: 5 DEFER, 14 SKIP — reasoning in the archive.<br/>
+<br/>
+=== ARCHIVE ===<br/>
+<br/>
+📦 <b>The haul:</b><br/>
+<br/>
+1. <b>Anthropic Just Shared a Genius Defense Against Rogue Agents</b> · fake keys trip a hook · <a href="https://www.youtube.com/watch?v=pswPMk4qqr4">watch</a><br/>
+2. <b>I deleted 90% of my harness (And It Got Better)</b> · fewer prompt tokens, same accuracy · <a href="https://www.youtube.com/watch?v=AnUH-wLTizU">watch</a><br/>
+3. <b>Claude Has Outgrown Your Claude Code Setup</b> · audit for dead-weight setup · <a href="https://www.youtube.com/watch?v=-K91f75tYjU">watch</a><br/>
+4. <b>Your agent runs a 100-line Bash command. Where are the credentials?</b> · keep secrets outside the sandbox · <a href="https://x.com/aiDotEngineer/status/2130391971688599849">read</a><br/>
+<br/>
+🟢 <b>Claude Code</b> (this Mac):<br/>
+  • SHIP #1 detail · Put decoy key files next to the real ones. The hook matches the decoy paths and strings, blocks the call, and sends a Pushover alert. Check first that no script globs the secrets folder and loads the decoys by mistake. Warn Paulo before the first live test, because it pushes to his phone.<br/>
+  • We have not run a provenance check on the video's repo. Write our own hook from Anthropic's research write-up instead of installing it.<br/>
+  • DEFER #3 · Anthropic's built-in harness audit might be a free read-only look at dead-weight rules. Check what it costs before running it. Skip the ablation half (see below).<br/>
+  • DEFER #4 · The talk is only teased in the tweet. Watch it, then decide. Our shell already loads keys only inside the one command that needs them.<br/>
+  • SKIP #2 · Ablating a prompt or skill for a cost metric was declined before (html-it pilot, W47 #1). The same reasoning applies here.<br/>
+<br/>
+🟢 <b>Superclawman</b>:<br/>
+  • DEFER #1 · The hook is a Claude Code feature. Verify whether openclaw has a matching tool-call hook before planning a decoy tripwire. SC has to ship first, because Jr Max follows SC.<br/>
+  • DEFER #4 · Same open question for a credential-injecting proxy. Audit what the env of an agent-spawned Bash can see before building anything.<br/>
+  • SKIP #2 and #3 · The bootstrap budget contract already limits size, and the ablation pilot was declined as costing more tokens than it saves.<br/>
+<br/>
+🟢 <b>Jr Max</b>:<br/>
+  • DEFER #1 · A tripwire alert fits a sentinel. It ships only if SC ships it.<br/>
+  • SKIP #2, #3, #4 · No fit for an alert-only box.<br/>
+<br/>
+🟢 <b>Sandman</b> and <b>SadButTrue</b>:<br/>
+  • Same as SC for #2, #3, #4: SKIP.<br/>
+  • SKIP #1 · The hook is Claude Code specific. SadButTrue has no repair allow-list, so a Hermes-native tripwire is a separate pitch. Nothing in this item covers it.<br/>
+<br/>
+FYI on settled ground: #2 and #3 both map to the declined SKILL.md ablation pilot (W47 #1). The why was that ablation costs more tokens than it saves. Do not re-pitch them as a variant.</div>
+  <h2 style="font-family: ui-serif, Georgia, serif; font-weight: 500;
+             margin-top: 48px;">Items</h2>
+  
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=pswPMk4qqr4" target="_blank">Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin video on planting honeytokens (fake credentials) with a Claude Code PreToolUse hook so any agent touch of a fake key trips a deterministic trap, plus a companion hook that blocks reads of real secrets. Based on Anthropic's honeytokens research write-up; works even when prompt injection or a determined agent bypasses other guardrails.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, ktulu, jr, sandman</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 4/5</span>
+              <span class="pill">confidence: 4/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Plant decoy key files (e.g. fake entries beside real ones in ~/.openclaw/secrets/) and add a PreToolUse hook that matches the decoy paths/strings, blocks the call, and sends a Pushover alert; start from coleam00/skills hooks/honeytokens and Anthropic's research page.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=AnUH-wLTizU" target="_blank">I deleted 90% of my harness (And It Got Better) — Philipp Schmid, Google DeepMind</a></h3>
+            <p class="meta">youtube · AI Engineer · AI Engineer</p>
+            <p>Philipp Schmid (Google DeepMind) benchmarks four agent harnesses on ~350 coding, knowledge-work and terminal tasks. Shorter system prompts and a Bash-centric harness cut tokens at equal or better accuracy, because stronger models chain commands themselves. He argues for measuring token efficiency alongside accuracy and retesting tools and instructions with every new model.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Build a small replay set from past fleet tasks and run it under SC's current AGENTS.md/tool setup versus a trimmed prompt with Bash only, logging tokens per solved task from the existing OTEL data.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=-K91f75tYjU" target="_blank">Claude Has Outgrown Your Claude Code Setup (Fix This Now)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin video on Anthropic's new Claude Code harness audit (/claude-api harness-audit) that flags setup components (skills, rules, prompts) that became dead weight or hurt as models improve, plus his 'ablate-ai-layer' skill for testing the audit's findings by removing pieces and measuring outcomes.</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc, ktulu, sandman</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the ablate-ai-layer SKILL.md in coleam0/skills, then run a one-off ablation of one AGENTS.md section and a handful of rarely used skills against a small replay set on the SC main session, and compare outcomes before adopting it as a post-model-upgrade routine.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/aiDotEngineer/status/2130391971688599849" target="_blank">Your agent runs a 100-line Bash command. Where are the credentials?
+
+Owen Kephart of @vercel on keeping the harness and </a></h3>
+            <p class="meta">x · @aiDotEngineer · aiDotEngineer</p>
+            <p>Vercel's Owen Kephart (AI Engineer Code Summit workshop) argues the agent harness and its credentials should live outside the sandbox that executes LLM-generated code, so a long Bash command never has access to secrets. The tweet only teases the talk; the actual technique sits in the linked video.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, ktulu, jr</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Audit which secrets (~/.openclaw/secrets/*.key, OP_SERVICE_ACCOUNT_TOKEN) are visible to the env of agent-spawned Bash and prototype a credential-injecting proxy so the sandboxed process never holds the key.</p>
+          </article>
+  <footer>~/Claude/projects/superclawman-propostas/intel/2026-W51.html · composed 2026-12-14 08:30 BRT</footer>
+</body></html>
