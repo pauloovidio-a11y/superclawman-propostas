@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Radar — 2026-W52</title>
+<style>
+  :root { --ivory:#0F1115; --paper:#171A21; --slate:#E8E6DF;
+           --clay:#E3A04A; --g300:#2F3441; --g500:#7A8094; --g700:#B9BFCC; }
+  body { background:var(--ivory); color:var(--slate);
+         font-family: system-ui, -apple-system, sans-serif;
+         max-width: 900px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+  h1 { font-family: ui-serif, Georgia, serif; font-weight: 500;
+        font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .frame { background: var(--paper); border: 1px solid var(--g300);
+            border-left: 3px solid var(--clay); padding: 20px 24px;
+            border-radius: 4px; margin: 24px 0; color: var(--g700); }
+  .item { border-top: 1px solid var(--g300); padding: 24px 0; }
+  .item:last-child { border-bottom: 1px solid var(--g300); }
+  .item h3 { font-size: 18px; margin: 0 0 6px; }
+  .item h3 a { color: var(--slate); text-decoration: none; border-bottom: 1px solid var(--clay); }
+  .item p { color: var(--g700); margin: 8px 0; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--g500); }
+  .pill { display: inline-block; font-family: ui-monospace, Menlo, monospace;
+           font-size: 11px; padding: 2px 8px; border: 1px solid var(--g300);
+           border-radius: 10px; color: var(--g500); margin-right: 4px; }
+  .hook { color: var(--slate); }
+  footer { margin-top: 64px; color: var(--g500); font-family: ui-monospace, monospace; font-size: 12px; }
+</style></head><body>
+  <p style="font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+            color: var(--clay); letter-spacing: 0.1em; text-transform: uppercase;">
+    Intel Radar · 2026-W52
+  </p>
+  <h1>Weekly <em>synthesis</em></h1>
+  <div class="frame">Radar — weekly synth, 3 picks, pattern focus: verify_by_running<br/>
+<br/>
+This week's theme: a good number on the dashboard can hide where the money goes. One pick is worth doing now.<br/>
+<br/>
+Bottom line: SHIP #1, everything else holds.<br/>
+<br/>
+Pattern of the week: check the real bill, not the summary stat. A 90% cache hit rate looked healthy while cache writes still ate most of the input spend.<br/>
+<br/>
+🟢 <b>Superclawman</b>:<br/>
+  • SHIP #1 — <b>Google paper on cache-write spend</b> <a href="https://x.com/rohanpaul_ai/status/2134823668433735977">read</a> · split cost-watch.py into cache-write and cache-read cost, so we see what share of input spend is writes · effort S, additive, safe · 🎯 metric: cost<br/>
+<br/>
+Held back: 2 DEFER, 12 SKIP — reasoning in the archive.<br/>
+<br/>
+=== ARCHIVE ===<br/>
+<br/>
+📦 <b>The haul</b><br/>
+<br/>
+1. Cache-write spend paper (tweet) — hit rate hides write cost. <a href="https://x.com/rohanpaul_ai/status/2134823668433735977">read</a><br/>
+2. Claude Code v2.1.352 — MCP per-argument deny rules. <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352">read</a><br/>
+3. Hill climbing with Claude Code — eval-driven prompt tuning video. <a href="https://www.youtube.com/watch?v=rjI-Xieb9v8">read</a><br/>
+<br/>
+🎯 <b>Notes on the SHIP</b><br/>
+<br/>
+Only the tweet text was available. We have not read the paper. Treat the 54-68% figure as a claim to test on our own bills.<br/>
+<br/>
+Step 1 is measuring only. Read cache_creation_input_tokens and cache_read_input_tokens, and show the write share per script. Do not move any prompt bytes until that number shows a real problem.<br/>
+<br/>
+Step 2, only if the write share is high: look for per-turn content placed before the cache breakpoint. Timestamps and injected memory are the usual suspects.<br/>
+<br/>
+This touches fleet Python scripts that call the Anthropic API directly. It does not touch openclaw's own client or Claude Code's client.<br/>
+<br/>
+🟡 <b>Claude Code</b><br/>
+<br/>
+  • DEFER #2 — v2.1.352 adds per-argument allow, ask and deny rules for MCP tools. We run 2.1.353 already, so the release itself is covered. No MCP tool we run needs an argument-level guard today. Revisit if we add an MCP server that can write somewhere risky.<br/>
+  • SKIP #1 — the CLI manages its own prompt cache. Nothing for us to tune.<br/>
+  • SKIP #3 — no Claude Code setting to change. The skill it links is the useful part.<br/>
+<br/>
+🟡 <b>Superclawman</b><br/>
+<br/>
+  • DEFER #3 — the video covers evals, noise measurement and overfitting checks. The description lists only chapter titles. Read the linked blog post first, then decide.<br/>
+  • FYI on #3: the real WA Haiku classifiers still have no gold set. That is a separate pitch. It is not the retired fleet-router validator.<br/>
+  • SKIP #2 — this is Claude Code release news. openclaw is a different client.<br/>
+<br/>
+🟡 <b>Sandman, SadButTrue</b><br/>
+<br/>
+Same reasoning for both.<br/>
+<br/>
+  • SKIP #1 — these agents run on the qwen3.8-max brain. Anthropic cache rules do not apply to them.<br/>
+  • SKIP #2 — not Claude Code.<br/>
+  • SKIP #3 — no eval set to climb on yet. Revisit only after SC builds one.<br/>
+<br/>
+🟡 <b>Jr Max</b><br/>
+<br/>
+  • SKIP #1, #2, #3 — it is a Claude Code session that raises alerts. Cache tuning and eval loops are out of scope. OTEL tool names are already captured fleet-wide. It also never ships ahead of SC, and SC has only #1.<br/>
+<br/>
+⚠️ <b>Provenance</b><br/>
+<br/>
+No install-class items this week. The provenance gate did not apply.</div>
+  <h2 style="font-family: ui-serif, Georgia, serif; font-weight: 500;
+             margin-top: 48px;">Items</h2>
+  
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2134823668433735977" target="_blank">New Google paper finds that an agent with an 89.9% prompt-cache hit rate still spent 54% to 68% of input spend on cache </a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>Tweet citing a Google paper: an agent with an 89.9% prompt-cache hit rate still spent 54-68% of input spend on cache writes, because caches match from the first byte and one changed early byte turns the rest of the prompt into a costly write. Hit-rate dashboards hide this. Only the tweet text is available, not the paper.</p>
+            <p class="score">
+              <span class="pill">pattern: verify_by_running</span>
+              <span class="pill">target: sc, ktulu, jr, sandman</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 4/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add a cache-write vs cache-read cost split (cache_creation_input_tokens vs cache_read_input_tokens) to cost-watch.py, then audit system-prompt assembly for per-turn dynamic content placed before the cache_control breakpoint.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.352" target="_blank">v2.1.352</a></h3>
+            <p class="meta">anthropic_rss · Claude Code Releases (GH) · claude-code-publisher[bot]</p>
+            <p>Claude Code v2.1.352 release notes: adds /code-review --stack for stacked branches, per-parameter deny/ask rules for MCP tools, a pluginRedirects managed setting, sandbox.network.allowLocalPorts, and OTEL_LOG_TOOL_NAMES. Also fixes workflow agents restarting from scratch after a usage-limit reset, claude -p results truncated or empty, and lost conversation on headless resume.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, ktulu, jr</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 4/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Add a deny/ask rule such as mcp__github__create_pull_request(repo:!pauloovidio-a11y*) to the settings.json of the Claude Code seats, test it with a live denied call, then upgrade the seats from 2.1.351 to 2.1.352 and re-run one claude -p script to confirm the truncation fix.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=rjI-Xieb9v8" target="_blank">Hill climbing with Claude Code</a></h3>
+            <p class="meta">youtube · Claude (official) · Claude</p>
+            <p>Official Claude video explaining evals and hill climbing (iteratively raising an eval score one change at a time) with Claude Code, plus five fixes for misleading scores: replace vague checks, use real inputs, measure noise, catch overfitting, limit trade-offs. It links a Claude Code skill and a blog post, but the body gives only chapter titles, not the technique detail.</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the linked claude.dev blog post and skill, then build a small eval set from real logged WA router/escalation_classifier inputs with a noise baseline (repeat runs) and a held-out split before trying any prompt change.</p>
+          </article>
+  <footer>~/Claude/projects/superclawman-propostas/intel/2026-W52.html · composed 2026-12-21 08:30 BRT</footer>
+</body></html>
