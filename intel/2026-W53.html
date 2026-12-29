@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intel Radar — 2026-W53</title>
+<style>
+  :root { --ivory:#0F1115; --paper:#171A21; --slate:#E8E6DF;
+           --clay:#E3A04A; --g300:#2F3441; --g500:#7A8094; --g700:#B9BFCC; }
+  body { background:var(--ivory); color:var(--slate);
+         font-family: system-ui, -apple-system, sans-serif;
+         max-width: 900px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+  h1 { font-family: ui-serif, Georgia, serif; font-weight: 500;
+        font-size: clamp(32px, 5vw, 48px); margin: 0 0 8px; }
+  h1 em { color: var(--clay); font-style: italic; }
+  .frame { background: var(--paper); border: 1px solid var(--g300);
+            border-left: 3px solid var(--clay); padding: 20px 24px;
+            border-radius: 4px; margin: 24px 0; color: var(--g700); }
+  .item { border-top: 1px solid var(--g300); padding: 24px 0; }
+  .item:last-child { border-bottom: 1px solid var(--g300); }
+  .item h3 { font-size: 18px; margin: 0 0 6px; }
+  .item h3 a { color: var(--slate); text-decoration: none; border-bottom: 1px solid var(--clay); }
+  .item p { color: var(--g700); margin: 8px 0; }
+  .meta { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--g500); }
+  .pill { display: inline-block; font-family: ui-monospace, Menlo, monospace;
+           font-size: 11px; padding: 2px 8px; border: 1px solid var(--g300);
+           border-radius: 10px; color: var(--g500); margin-right: 4px; }
+  .hook { color: var(--slate); }
+  footer { margin-top: 64px; color: var(--g500); font-family: ui-monospace, monospace; font-size: 12px; }
+</style></head><body>
+  <p style="font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+            color: var(--clay); letter-spacing: 0.1em; text-transform: uppercase;">
+    Intel Radar · 2026-W53
+  </p>
+  <h1>Weekly <em>synthesis</em></h1>
+  <div class="frame">Radar — weekly synth, 4 picks, pattern focus: deterministic_guards_over_prompt_guards<br/>
+<br/>
+The week's theme: fake agent skills on skills.sh turned coding agents into malware installers. Two items cover the same campaign.<br/>
+<br/>
+Bottom line: SHIP #2/#4 (scan our installed skills for fetch-and-run lines), everything else holds.<br/>
+<br/>
+This is the pattern for the week. A skill is plain text that an agent obeys. A few lines of code can check that text, so we do not rely on the agent to refuse.<br/>
+<br/>
+🟢 <b>Claude Code</b> (this Mac):<br/>
+  • SHIP #2/#4 — <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">JFrog report</a> + <a href="https://x.com/rohanpaul_ai/status/2135510709597552972">Vercel takedown</a>. Audit <code>~/.claude/skills</code>. Grep each skill for curl, wget, iwr, powershell -enc, base64 blobs and remote script URLs. Note any skill sourced from skills.sh. Read-only, safe. Effort S. · 🎯 metric: infra:skill-install supply chain<br/>
+<br/>
+🟢 <b>Superclawman</b>:<br/>
+  • Same as Claude Code, SHIP #2/#4. Also scan <code>~/.openclaw/workspace/skills</code> and <code>~/.openclaw/plugin-skills</code>. · 🎯 metric: infra:skill-install supply chain<br/>
+<br/>
+Held back: 5 DEFER, 11 SKIP — reasoning in the archive.<br/>
+<br/>
+=== ARCHIVE ===<br/>
+<br/>
+📦 <b>The haul:</b><br/>
+1. Agent Experience (Cole Medin) — grading whole agent conversations — <a href="https://www.youtube.com/watch?v=LUknbl8bMIQ">read</a><br/>
+2. 4k malicious skills on skills.sh — Windows infostealer campaign — <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/">read</a><br/>
+3. Claude Opus 5.6 and Sonnet 5.6 — new model family announced — <a href="https://x.com/claudeai/status/2135097185549070631">read</a><br/>
+4. Vercel pulls 9,100 fake skills — same skills.sh campaign — <a href="https://x.com/rohanpaul_ai/status/2135510709597552972">read</a><br/>
+<br/>
+🟡 <b>Claude Code:</b><br/>
+  • DEFER #3 — new model family. The tweet has no price, rate tiers or deprecations. Read the announcement first. A bump is a shared change, so verify consumers before any rollout.<br/>
+  • SKIP #1 — the skill grades customer WhatsApp threads. Claude Code has none.<br/>
+<br/>
+🟡 <b>Superclawman:</b><br/>
+  • DEFER #1 — grades whole conversations for friction: repeats, corrections, giving up. That is a different niche from our escalation classifier, which judges single messages. Nothing measurable to move yet. First step would be to read the skill and try its rubric by hand on a few threads. Read the skill before it touches customer threads. The original hook names Ktulu threads, which is retired.<br/>
+  • DEFER #3 — same why as the declined Sonnet 5.5 bump. No measured gain, and a model change breaks the calibrated radar scorer. FYI only. Do not re-pitch a bump.<br/>
+<br/>
+🟡 <b>SadButTrue:</b><br/>
+  • DEFER #2 and #4 — POSSIBLY relevant if Hermes boxes load third-party skills. Verify whether any come from skills.sh before doing anything. SBT has no repair allow-list, so a scan would help if the risk is real.<br/>
+  • SKIP #1 and #3 — no fit.<br/>
+<br/>
+🟡 <b>Sandman:</b><br/>
+  • SKIP #1, #2, #3 and #4 — no sign it installs skills from skills.sh. The model news needs no change there.<br/>
+<br/>
+🟡 <b>Jr Max:</b><br/>
+  • SKIP #1, #2, #3 and #4 — alert-only sentinel. It has no skill install path. It follows SC, and SC has nothing here for it.<br/>
+<br/>
+⚠️ <b>Held back (provenance):</b><br/>
+  • #2 JFrog report — no findable repo. We install nothing from it. The SHIP is our own scan.<br/>
+  • #4 Vercel takedown tweet — no findable repo. Second-hand and truncated. Same: nothing to install.</div>
+  <h2 style="font-family: ui-serif, Georgia, serif; font-weight: 500;
+             margin-top: 48px;">Items</h2>
+  
+          <article class="item">
+            <h3><a href="https://www.youtube.com/watch?v=LUknbl8bMIQ" target="_blank">THIS Is What Separates Great AI Agents From Bad Ones (Agent Experience)</a></h3>
+            <p class="meta">youtube · Cole Medin · Cole Medin</p>
+            <p>Cole Medin video (sponsored by Conviva) on evaluating the whole agent conversation rather than single responses. It shares a Claude Code skill that reads production conversation traces to find failures such as customers repeating themselves, correcting the agent, or giving up, then drills into the trace to fix them.</p>
+            <p class="score">
+              <span class="pill">pattern: closed_loop_self_correction</span>
+              <span class="pill">target: sc, ktulu</span>
+              <span class="pill">effort: M</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the agent-experience SKILL.md in coleam00/skills, then run its rubric by hand on 10 recent Ktulu/SC WhatsApp contact threads to see whether it surfaces friction our cards miss, before building any job.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">4k malicious agent skills on skills.sh deliver a Windows infostealer</a></h3>
+            <p class="meta">hn · agent skill · acossta</p>
+            <p>JFrog Research reports ~4k malicious agent skills on skills.sh (a 'leaderboard coup' campaign that gamed rankings) delivering a Windows infostealer. The item body is thin: only the HN title and score, with no technical details of the detection method or skill-vetting techniques.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Audit ~/.claude/skills for any skills sourced from skills.sh, then add a deterministic pre-install scan (curl|sh, base64 exec, PowerShell download) to the skill install path.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/claudeai/status/2135097185549070631" target="_blank">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, wi</a></h3>
+            <p class="meta">x · @claudeai · claudeai</p>
+            <p>Anthropic announces Claude Opus 5.6 and Sonnet 5.6, described as more intelligent for coding, analysis and design, with stronger safeguards in high-risk areas. The tweet is a bare announcement with a link; no benchmarks, pricing or migration details in the body.</p>
+            <p class="score">
+              <span class="pill">pattern: survival_under_upstream_churn</span>
+              <span class="pill">target: sc, jr, sandman, ktulu</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Read the linked announcement for pricing, rate-limit tiers and deprecations, then trial claude-sonnet-5-6 / claude-opus-5-6 in the Sonnet/Opus routing table in AGENTS.md (Model routing) on one low-risk job before changing defaults.</p>
+          </article>
+          <article class="item">
+            <h3><a href="https://x.com/rohanpaul_ai/status/2135510709597552972" target="_blank">Vercel reportedly pulled 9,100 fake AI agent skills from skills. sh that told coding agents to install Windows password </a></h3>
+            <p class="meta">x · @rohanpaul_ai · rohanpaul_ai</p>
+            <p>Report (via a tweet from @rohanpaul_ai, truncated and second-hand) that Vercel removed ~9,100 malicious skills from skills.sh. Skills' plain-text instructions told coding agents to run a script that fetched Windows password stealers, so the agent itself acted as the installer.</p>
+            <p class="score">
+              <span class="pill">pattern: deterministic_guards_over_prompt_guards</span>
+              <span class="pill">target: sc, ktulu, jr</span>
+              <span class="pill">effort: S</span>
+              <span class="pill">impact: 3/5</span>
+              <span class="pill">confidence: 3/5</span>
+            </p>
+            <p class="hook"><strong>Action:</strong> Write a deterministic pre-install lint (grep for curl|wget|iwr|powershell -enc, base64 blobs, remote URLs in SKILL.md and bundled scripts) and wire it into the skill-install path and the skill-proposal sweep; block on a hit and alert.</p>
+          </article>
+  <footer>~/Claude/projects/superclawman-propostas/intel/2026-W53.html · composed 2026-12-28 08:30 BRT</footer>
+</body></html>
