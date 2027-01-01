@@ -90,7 +90,7 @@ Held back: 5 DEFER, 11 SKIP — reasoning in the archive.<br/>
               <span class="pill">impact: 3/5</span>
               <span class="pill">confidence: 3/5</span>
             </p>
-            <p class="hook"><strong>Action:</strong> Read the agent-experience SKILL.md in coleam00/skills, then run its rubric by hand on 10 recent Ktulu/SC WhatsApp contact threads to see whether it surfaces friction our cards miss, before building any job.</p>
+            <p class="hook"><strong>Action:</strong> DEFER. Review the agent-experience SKILL.md in coleam00/skills first. If evaluation proceeds, apply the rubric manually to a few active Superclawman WhatsApp threads only.</p>
           </article>
           <article class="item">
             <h3><a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">4k malicious agent skills on skills.sh deliver a Windows infostealer</a></h3>
@@ -103,7 +103,7 @@ Held back: 5 DEFER, 11 SKIP — reasoning in the archive.<br/>
               <span class="pill">impact: 3/5</span>
               <span class="pill">confidence: 3/5</span>
             </p>
-            <p class="hook"><strong>Action:</strong> Audit ~/.claude/skills for any skills sourced from skills.sh, then add a deterministic pre-install scan (curl|sh, base64 exec, PowerShell download) to the skill install path.</p>
+            <p class="hook"><strong>Action:</strong> Run a read-only audit of installed Claude Code and Superclawman skills for fetch-and-run commands. Record any skills sourced from skills.sh. Defer pre-install checks to a separate proposal.</p>
           </article>
           <article class="item">
             <h3><a href="https://x.com/claudeai/status/2135097185549070631" target="_blank">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, wi</a></h3>
@@ -116,7 +116,7 @@ Held back: 5 DEFER, 11 SKIP — reasoning in the archive.<br/>
               <span class="pill">impact: 3/5</span>
               <span class="pill">confidence: 3/5</span>
             </p>
-            <p class="hook"><strong>Action:</strong> Read the linked announcement for pricing, rate-limit tiers and deprecations, then trial claude-sonnet-5-6 / claude-opus-5-6 in the Sonnet/Opus routing table in AGENTS.md (Model routing) on one low-risk job before changing defaults.</p>
+            <p class="hook"><strong>Action:</strong> DEFER. Read the linked announcement for pricing, rate-limit tiers and deprecations first. Do not change the model routing: a model change breaks the calibrated radar scorer, and any rollout needs a check of every consumer first.</p>
           </article>
           <article class="item">
             <h3><a href="https://x.com/rohanpaul_ai/status/2135510709597552972" target="_blank">Vercel reportedly pulled 9,100 fake AI agent skills from skills. sh that told coding agents to install Windows password </a></h3>
@@ -129,7 +129,7 @@ Held back: 5 DEFER, 11 SKIP — reasoning in the archive.<br/>
               <span class="pill">impact: 3/5</span>
               <span class="pill">confidence: 3/5</span>
             </p>
-            <p class="hook"><strong>Action:</strong> Write a deterministic pre-install lint (grep for curl|wget|iwr|powershell -enc, base64 blobs, remote URLs in SKILL.md and bundled scripts) and wire it into the skill-install path and the skill-proposal sweep; block on a hit and alert.</p>
+            <p class="hook"><strong>Action:</strong> Part of the read-only audit above: grep installed skills and their bundled scripts for curl, wget, iwr, powershell -enc, base64 blobs and remote script URLs, and record each hit. Defer any install-path lint or blocking to a separate proposal.</p>
           </article>
   <footer>~/Claude/projects/superclawman-propostas/intel/2026-W53.html · composed 2026-12-28 08:30 BRT</footer>
 </body></html>
